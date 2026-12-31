@@ -1,0 +1,92 @@
+{
+  "apple-design": {
+    "source": "dickwu/apple-design-skill",
+    "commit": "1a49b2289d23e34be196334786c8d176827586a5",
+    "skillPath": "SKILL.md"
+  },
+  "liquid-glass": {
+    "source": "bilalgursen/liquid-glass",
+    "commit": "2107a389cc0afecacc98e94c3ebb935123eea4d9",
+    "skillPath": "skills/liquid-glass/SKILL.md"
+  },
+  "logo-design": {
+    "source": "kaankiziltug/logo-design-skill",
+    "commit": "9e92d677c1c4b971c13f492d62d81a3de7d27442",
+    "skillPath": "skills/logo-design/SKILL.md"
+  },
+  "ui-ux-pro-max": {
+    "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "commit": "6232af2d96dd32274d7fbbac67c3ae3f3fffc71d",
+    "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md"
+  },
+  "flutter-animations": {
+    "source": "MADTeacher/mad-agents-skills",
+    "commit": "2fb67e384c6d91f32025bd96400d33b73f21bdc7",
+    "skillPath": "flutter-animations/SKILL.md"
+  },
+  "laws-of-ux": {
+    "source": "keysjoao/laws-of-ux-skills",
+    "commit": "acceefacd8c562dcb90ca8a19fec874938a0a610",
+    "skillPath": "laws-of-ux/SKILL.md"
+  },
+  "anti-ai-slop-ui": {
+    "source": "rwcod/anti-ai-slop-ui",
+    "commit": "c0d1ecbc3833baa1fc8cae228925315ca1210ef1",
+    "skillPath": "SKILL.md"
+  },
+  "avoid-ai-design": {
+    "source": "funboy322/avoid-ai-design",
+    "commit": "4be4bd52cb176f323d974379ff31ca594a3c36e5",
+    "skillPath": "SKILL.md"
+  },
+  "brag": {
+    "source": "latent-spaces/brag",
+    "commit": "51a7c5adb8d8dbd766882b12aa35dd167dfa358f",
+    "skillPath": "skills/brag/SKILL.md"
+  },
+  "find-skills": {
+    "source": "vercel-labs/skills",
+    "commit": "cf40f6eb937e8ec9212250622e95d59b276f6802",
+    "skillPath": "skills/find-skills/SKILL.md"
+  },
+  "frontend-design-deslop": {
+    "source": "samber/cc-skills",
+    "commit": "e5d716ee487337a59875121469094e8fa0e84fbe",
+    "skillPath": "skills/frontend-design-deslop/SKILL.md"
+  },
+  "i-have-adhd": {
+    "source": "ayghri/i-have-adhd",
+    "commit": "658a9d0ff51e087300d864d8fa3569426337f997",
+    "skillPath": "skills/i-have-adhd/SKILL.md"
+  },
+  "ios-hig": {
+    "source": "pproenca/dot-skills",
+    "commit": "cf93c57cac89d6fc3e4194686000411567f5caf3",
+    "skillPath": "skills/.experimental/ios-hig/SKILL.md"
+  },
+  "mobile-ios-design": {
+    "source": "wshobson/agents",
+    "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+    "skillPath": "plugins/ui-design/skills/mobile-ios-design/SKILL.md"
+  },
+  "prompt-master": {
+    "source": "nidhinjs/prompt-master",
+    "commit": "b9f82f6173b93bc6a2663c131262aa49150ca045",
+    "skillPath": "SKILL.md"
+  },
+  "swiftui-design-skill": {
+    "source": "Wholiver/swiftui-design-skill",
+    "commit": "2c82638ebd3c801d9d2d12b5f2d6c20495939995",
+    "skillPath": "SKILL.md"
+  },
+  "unslop": {
+    "source": "heydamir/unslop",
+    "commit": "86c7e48a902b3ebab404a79489efdf16ae068773",
+    "skillPath": "skills/unslop/SKILL.md"
+  },
+  "unslop-writing": {
+    "source": "cursor/plugins",
+    "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+    "skillPath": "harness/pstack/claude-code/skills/unslop/SKILL.md"
+  }
+}
