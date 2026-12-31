@@ -88,5 +88,20 @@
     "source": "cursor/plugins",
     "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
     "skillPath": "harness/pstack/claude-code/skills/unslop/SKILL.md"
+  },
+  "taste-skill": {
+    "source": "Leonxlnx/taste-skill",
+    "commit": "033b4aa63209158a6a8dd90c8a20bc2e782efbca",
+    "skillPath": "skills/taste-skill/SKILL.md"
+  },
+  "emil-design-eng": {
+    "source": "emilkowalski/skills",
+    "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+    "skillPath": "skills/emil-design-eng/SKILL.md"
+  },
+  "impeccable": {
+    "source": "pbakaus/impeccable",
+    "commit": "98b3a9d307d5e2477bac5fba66b557c8728bf3ad",
+    "skillPath": ".claude/skills/impeccable/SKILL.md"
   }
 }
