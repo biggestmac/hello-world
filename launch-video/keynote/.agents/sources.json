@@ -1,0 +1,165 @@
+{
+  "openmotion": {
+    "source": "https://github.com/nexu-io/openmotion/tree/7390abc9237e80bf1846d5975f00a532c5c5466c/skills/openmotion/",
+    "revision": "7390abc9237e80bf1846d5975f00a532c5c5466c",
+    "files": {
+      "LICENSE": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "skills/openmotion/SKILL.md": "7014ddcdd238b328b3ddce13768a55d181db80d0"
+    }
+  },
+  "openmotion-production": {
+    "source": "https://github.com/nexu-io/openmotion/tree/7390abc9237e80bf1846d5975f00a532c5c5466c/skills/openmotion-production/",
+    "revision": "7390abc9237e80bf1846d5975f00a532c5c5466c",
+    "files": {
+      "LICENSE": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "skills/openmotion-production/SKILL.md": "53425cbd60de5ed6463a6ffebbca74d00487a1e7",
+      "skills/openmotion-production/agents/openai.yaml": "1ebdabc99010b3cba54fed343b004612631b3c0b",
+      "skills/openmotion-production/fonts/catalog.json": "2bd0474c72c135d3bb99de101713ef99ed9e7362",
+      "skills/openmotion-production/references/context.md": "8df575c64aa42684c82f197580538efc217c4d3b",
+      "skills/openmotion-production/references/decisions.md": "ee5b7b8323d8d876ad07abd2b8ecf17a4cd490b3",
+      "skills/openmotion-production/references/edit.md": "1e2b2798715d45190e8144ac7f965ea0aedd8b35",
+      "skills/openmotion-production/references/fonts.md": "6dc6917967eae4d4533166ae515aa7dab13475c2",
+      "skills/openmotion-production/references/intake.md": "5fbd2218a2e4fa7881f91e43371a5693c2009bdf",
+      "skills/openmotion-production/references/materials.md": "a63b36443d83e28a24c1277d8d491df5a87f757c",
+      "skills/openmotion-production/references/native.md": "8a3df88f9769da74cb99978934a75b77508195cd",
+      "skills/openmotion-production/references/portable-project.md": "d66304d7b1341dedbf27a12f22516ac201f46c67",
+      "skills/openmotion-production/references/production.md": "dd2282a37bda9831644e35cb698a20d33a545ce9",
+      "skills/openmotion-production/references/reference-video.md": "2d0a993d69c5c09f6349270e9bd0f53aec6b40a4",
+      "skills/openmotion-production/references/review.md": "cff25ad2bb84fa3909bd6af30f61787a70e85948",
+      "skills/openmotion-production/references/sound.md": "a04dc104b803b2c1344472efec48d341b457b4a7",
+      "skills/openmotion-production/references/templates.md": "b0951dbd03c11041dca16bfbb665dd67c613d818",
+      "skills/openmotion-production/references/typography.md": "f024f064262af57db4816811f96df7de601101a8",
+      "skills/openmotion-production/references/verification.md": "dc0253f30230b348a92e026383040f5c1e23bd46"
+    }
+  },
+  "openmotion-director": {
+    "source": "https://github.com/nexu-io/openmotion/tree/7390abc9237e80bf1846d5975f00a532c5c5466c/skills/openmotion-director/",
+    "revision": "7390abc9237e80bf1846d5975f00a532c5c5466c",
+    "files": {
+      "LICENSE": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "skills/openmotion-director/SKILL.md": "7c2d72d8fedcf61bf9a45545fc0f7145f6b83458",
+      "skills/openmotion-director/agents/openai.yaml": "c68ab8abf4a493d053a985270e1ff75d8af4432c",
+      "skills/openmotion-director/references/action-script.md": "d60b0f780db1cb8afcd6d5823506d691375e1b3d",
+      "skills/openmotion-director/references/examples.md": "3c72a7af0197acaf30c27a985adc084185b41b9c",
+      "skills/openmotion-director/references/motion-craft.md": "91fed5458a0fd894e4fcb351938eda31c359bdf7",
+      "skills/openmotion-director/references/motion-phrases.md": "236282cac6bc7ac42654f417271e3d5b8d6d83af",
+      "skills/openmotion-director/references/sound-narrative.md": "ef4b6ce7be36b38f033e098bd9a804d01a2012c1"
+    }
+  },
+  "better-typography": {
+    "source": "https://github.com/jakubkrehel/skills/tree/0c1a63218beb7600046ab5e8b5bd6b6518468a36/skills/better-typography/",
+    "revision": "0c1a63218beb7600046ab5e8b5bd6b6518468a36",
+    "files": {
+      "LICENSE": "6a067e906e1346e640a0cda6ed37c5fb793104e4",
+      "skills/better-typography/SKILL.md": "0939acbcb1bac9b3e2b6fedb708a848758b5aeaa",
+      "skills/better-typography/agents/openai.yaml": "3baec7d2a846fd811bfa3bf0d41d37de931ad9f0",
+      "skills/better-typography/choosing-fonts.md": "6ba4e19a47bf78fc0a88d574403e0146b9e514ef",
+      "skills/better-typography/css-cheat-sheet.md": "c9ec90c955d645f139e78f7f0df4c22de9928ea4",
+      "skills/better-typography/details-and-accessibility.md": "f260f37ebd14db9cd459cd18f20f1df9a84e72d7",
+      "skills/better-typography/reporting.md": "cc6b4cf0ad7a0a397aab578fb481125b9f55833d",
+      "skills/better-typography/spacing-and-sizing.md": "c0b6e7abdffaa4fc5c2e012ee676c554a2128634",
+      "skills/better-typography/variable-fonts-and-opentype.md": "98e57b65a500cc0d959478dbacbc9806e4c08882",
+      "skills/better-typography/wrapping-and-punctuation.md": "23b35ab23b7c8bbd84099051f407526dca7bb9f8"
+    }
+  },
+  "audio-mixing": {
+    "source": "https://github.com/iamaanahmad/agents-video-editing-skills/tree/263d96de152fb725e8e01b4c7d44ee4f02a0b8a7/skills/audio-mixing/",
+    "revision": "263d96de152fb725e8e01b4c7d44ee4f02a0b8a7",
+    "files": {
+      "LICENSE": "dbc49afd464dc2fab5115e6bb90b5231529d24d3",
+      "skills/audio-mixing/SKILL.md": "029406afa211b8c298df12f0df36a4f67c4a8026"
+    }
+  },
+  "video-qa": {
+    "source": "https://github.com/iamaanahmad/agents-video-editing-skills/tree/263d96de152fb725e8e01b4c7d44ee4f02a0b8a7/skills/video-qa/",
+    "revision": "263d96de152fb725e8e01b4c7d44ee4f02a0b8a7",
+    "files": {
+      "LICENSE": "dbc49afd464dc2fab5115e6bb90b5231529d24d3",
+      "skills/video-qa/SKILL.md": "58a0713f07c740f7a421189e61f3160da23803e9",
+      "skills/video-qa/scripts/probe.py": "47f2f5f2d3c9d1c801208bcd1b60032a77df5238"
+    }
+  },
+  "captions-subtitles": {
+    "source": "https://github.com/iamaanahmad/agents-video-editing-skills/tree/263d96de152fb725e8e01b4c7d44ee4f02a0b8a7/skills/captions-subtitles/",
+    "revision": "263d96de152fb725e8e01b4c7d44ee4f02a0b8a7",
+    "files": {
+      "LICENSE": "dbc49afd464dc2fab5115e6bb90b5231529d24d3",
+      "skills/captions-subtitles/SKILL.md": "f554f4ea3f454f6128f2ca8f318feb26942ee7c4"
+    }
+  },
+  "playwright-recording": {
+    "source": "https://github.com/digitalsamba/agent-video-toolkit/tree/1283258323cccf6b04b3b1db4b42d9d5ac21a236/.claude/skills/playwright-recording/",
+    "revision": "1283258323cccf6b04b3b1db4b42d9d5ac21a236",
+    "files": {
+      ".claude/skills/playwright-recording/SKILL.md": "dd1d035fc2f23905bea2fa0313f4b1eba7a347d3",
+      ".claude/skills/playwright-recording/reference.md": "d8fd54d0c5f4d33096fb05c4c56c5f41633cb134",
+      "LICENSE": "09859d8077a8d3f22e13ef42afb0ebed1b1737fe"
+    }
+  },
+  "ffmpeg": {
+    "source": "https://github.com/digitalsamba/agent-video-toolkit/tree/1283258323cccf6b04b3b1db4b42d9d5ac21a236/.claude/skills/ffmpeg/",
+    "revision": "1283258323cccf6b04b3b1db4b42d9d5ac21a236",
+    "files": {
+      ".claude/skills/ffmpeg/SKILL.md": "3da6d58225c3a2b337521efecb4795240036ea15",
+      ".claude/skills/ffmpeg/reference.md": "6b317aeb60f4ff271df49904db6c81c15a219f29",
+      "LICENSE": "09859d8077a8d3f22e13ef42afb0ebed1b1737fe"
+    }
+  },
+  "cinetic-studio": {
+    "source": "https://github.com/leonxlnx/cinetic/tree/07e41b240ad41e3831732b2257e491882b6c4ef3/skills/cinetic-studio/",
+    "revision": "07e41b240ad41e3831732b2257e491882b6c4ef3",
+    "files": {
+      "LICENSE": "48a2f6640b81ff8eca9ce7f6a96337692713ef5b",
+      "skills/cinetic-studio/LICENSE.txt": "48a2f6640b81ff8eca9ce7f6a96337692713ef5b",
+      "skills/cinetic-studio/SKILL.md": "9aeed85c2ec22538663bcf2f0618a9916e5e23db",
+      "skills/cinetic-studio/agents/openai.yaml": "d933f44916886f65dc872ed4b0b573fb590fa8a4",
+      "skills/cinetic-studio/assets/effects.html": "7595e42d42facb167d91e9115fae3312b8f93e21",
+      "skills/cinetic-studio/assets/listen.html": "e45553ec837f94c5c87895cc36f6a0d269a7392d",
+      "skills/cinetic-studio/assets/pair.html": "4354c323e0de413a9761e4579bdaa52e1ab96e23",
+      "skills/cinetic-studio/assets/phrasing.html": "83851be37a6dfa0e8269e73f2f373a5bdd893203",
+      "skills/cinetic-studio/assets/review.html": "0cfed69d6b51db942d1f0bb4380c0ee2cdcc50c7",
+      "skills/cinetic-studio/assets/script.html": "5a42926991f5759cea51d75dac3d97572b83ce2e",
+      "skills/cinetic-studio/assets/sequence.html": "333f2b347566411d7c4e091c205fc0f634e6dd70",
+      "skills/cinetic-studio/assets/studies.html": "4170f28998c462f7bd5d2d9a78b986603790e4e1",
+      "skills/cinetic-studio/references/catalog.json": "86c2df9a6fd88ce9c75d91e37e0167bf3c95ed7c",
+      "skills/cinetic-studio/references/directing.md": "d7672d726add4bfde8ae128ee10e0f3dca93edaf",
+      "skills/cinetic-studio/references/effects.md": "941da64035fc82b1514108acfabc05a86a6c650e",
+      "skills/cinetic-studio/references/graphic-tools.md": "4dbc4cfa4c61677ed1da57468382e7ff398ff991",
+      "skills/cinetic-studio/references/launch.md": "2f7ccb45bfd22f63ef975dfac9b37884587dc716",
+      "skills/cinetic-studio/references/motion-design.md": "d3c3f6ff21101e7bb34c8dc26bca797ead24a035",
+      "skills/cinetic-studio/references/tools.md": "98c168b094910a2b0948b877cac665b36e3c008b",
+      "skills/cinetic-studio/references/type-and-vfx.md": "bb54162962d9419b161dbc57a07b0d56efb56767",
+      "skills/cinetic-studio/scripts/canvas_movie.py": "5738d7b9d4792473af7efabc8b1603486a3a82fc",
+      "skills/cinetic-studio/scripts/footage.py": "25669927d86914a357fb7ab6ae1c4e836d9d74a2",
+      "skills/cinetic-studio/scripts/fx.py": "1d7e3141092e57db0f0799ed8a93c24f6f9a172a",
+      "skills/cinetic-studio/scripts/fx_preview.py": "130647356360a088e45fd31c170ac0ff16879a14",
+      "skills/cinetic-studio/scripts/graphic.py": "432d72344d3463d5e74d74faebc90406020b60d5",
+      "skills/cinetic-studio/scripts/graphic_study.py": "9bba3c44571bd8f207c7d41015879a7177221e69",
+      "skills/cinetic-studio/scripts/kinetic.py": "f40c82ee11c393f1112edba4daf5e215ae813f9c",
+      "skills/cinetic-studio/scripts/launch_study.py": "fed7fa0270a7776f710c311e452a5aff3f9f38a7",
+      "skills/cinetic-studio/scripts/lettering.py": "cf1c934165705db4ab5cde141cda39c0312e4b59",
+      "skills/cinetic-studio/scripts/listen.py": "ed2a18328524d621daf7514aea24d0ad75a03387",
+      "skills/cinetic-studio/scripts/motion.py": "688e7b9ad9436dd62dbf7c83c628a6f3d7a75681",
+      "skills/cinetic-studio/scripts/reflow.py": "8779377ae4d7c1f1bceed7f40ce6e0051b9ec7e3",
+      "skills/cinetic-studio/scripts/review.py": "6dce8125b714272a63989230a71ba60a8eee2fd4",
+      "skills/cinetic-studio/scripts/rhythm.py": "bfa9a154aaa412bd040fb2c65709d036070667cc",
+      "skills/cinetic-studio/scripts/sound.py": "0928af80f95d7f90e74941c07885cf9b738e5cd4",
+      "skills/cinetic-studio/scripts/stage.py": "5c41e14cfa804ff792bb164fd533ff905bd8a631",
+      "skills/cinetic-studio/scripts/study.py": "3c67b8e232eba462bc68b31e419bdba43f8e9c4b",
+      "skills/cinetic-studio/scripts/tempo.py": "328f0415be99b6d896ba329dc276fcd464f31c1b"
+    }
+  },
+  "scripting-and-storyboarding": {
+    "source": "https://github.com/social-media-skills/skills/tree/f28cef2b7067ec64e79c9d85421c022c06659e03/skills/scripting-and-storyboarding/",
+    "revision": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+    "files": {
+      "LICENSE": "875c6a380ad9a9f77c9dc5c87c20825590ab5816",
+      "skills/scripting-and-storyboarding/SKILL.md": "ab17f968291c8da5477df4844ab3166fba4b57e4",
+      "skills/scripting-and-storyboarding/evals/evals.json": "e8c91dcd8f6443410086ee6dfb3789ce0380dd24",
+      "skills/scripting-and-storyboarding/references/scope-and-connections.md": "56a2e126cff12f595eeea109751fab588a99b380",
+      "skills/scripting-and-storyboarding/references/scripting-and-storyboarding-2026-reality.md": "3f6f725ae0edb968c9b6c98b459f008fc47bae7f",
+      "skills/scripting-and-storyboarding/references/templates-and-examples.md": "bbc00ff632b5c3ce8c22714b6cb3bf9aeb60bedc",
+      "skills/scripting-and-storyboarding/references/the-scene-framework.md": "64230c12a3bce2d7579bd4baab36fcbacc856440"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "status": "Timing plan only. No Fish audio generated.",
+  "model": "s3-pro-free",
+  "format": "wav",
+  "latency": "normal",
+  "test_line": "Life moves fast. Every day, we take hundreds of little moments for granted.",
+  "auditions": [
+    {
+      "id": "A",
+      "reference_env": "FISH_VOICE_A",
+      "speed": 0.97,
+      "brief": "Low and close. Smile on Tuesday. A little air before the second thought."
+    },
+    {
+      "id": "B",
+      "reference_env": "FISH_VOICE_B",
+      "speed": 1.0,
+      "brief": "Light, candid and playful. Like a friend remembering the best bit."
+    },
+    {
+      "id": "C",
+      "reference_env": "FISH_VOICE_C",
+      "speed": 0.94,
+      "brief": "Measured and warm. Keep the final words soft, with no sales lift."
+    }
+  ],
+  "pronunciation": "Read IRL as I R L. Review Quran, dhikr, surah and Allah by ear before picture lock.",
+  "scenes": [
+    [
+      1.25,
+      16.28,
+      "Life moves fast. Every day, we take hundreds of little moments for granted. And somewhere between the endless scrolling and our daily routines, we forget to actually live. We wanted to change that."
+    ],
+    [
+      16.28,
+      21.51,
+      "Introducing SideQuest I R L. A completely new way to experience everyday life."
+    ],
+    [
+      21.51,
+      30.73,
+      "Meet Everyday Mode. Every day, a new opportunity. Maybe it’s trying something you’ve never done before. Making someone smile."
+    ],
+    [
+      30.73,
+      40.69,
+      "Discovering somewhere new. Or simply spending quality time with someone you love. Choose your quest. Go out. Make it happen."
+    ],
+    [
+      40.69,
+      53.73,
+      "But here’s where it gets really interesting. When you complete a quest, simply capture a photo and upload it as proof. And SideQuest I R L takes care of the rest."
+    ],
+    [
+      53.73,
+      60.21,
+      "Introducing Photo Journal. Every completed quest automatically becomes part of your personal photo journal."
+    ],
+    [
+      60.21,
+      66.52,
+      "Your adventures. Your achievements. Your memories. Beautifully organized, all in one place."
+    ],
+    [
+      66.52,
+      72.91,
+      "Over time, you’re not just completing quests. You’re creating a story. Your story."
+    ],
+    [
+      72.91,
+      80.55,
+      "But there’s something else we wanted to introduce. Something a little more meaningful. Meet Muslim Mode."
+    ],
+    [
+      80.55,
+      86.28,
+      "Designed to help you build meaningful spiritual habits, one day at a time."
+    ],
+    [
+      86.28,
+      94.09,
+      "Read the Quran. Practise dhikr. Learn a new surah. Reflect. Be grateful. Do good."
+    ],
+    [
+      94.09,
+      100.48,
+      "Not for competition. Not for recognition. But for a stronger connection with Allah."
+    ],
+    [
+      100.48,
+      111.11,
+      "We didn’t want to create another app that takes up your time. We wanted to create an app that makes your time worth remembering."
+    ],
+    [
+      111.11,
+      114.6,
+      "Less scrolling. More living. More meaning."
+    ],
+    [
+      114.6,
+      119.0,
+      "SideQuest I R L. Make every day a story worth keeping."
+    ]
+  ]
+}

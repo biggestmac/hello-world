@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="1024" height="1024">
+<title>Sidequest app icon</title>
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0.24" y2="1">
+<stop stop-color="#3E9C55"/><stop offset="1" stop-color="#05231A"/>
+</linearGradient>
+</defs>
+<rect width="256" height="256" fill="url(#sky)"/>
+<g transform="translate(32 36) scale(.75)">
+<path fill="#fff" d="M127 32H90a60 60 0 0 0 0 120h73a20 20 0 0 1 0 40H26.906l23.094 40h113a60 60 0 0 0 0-120H90a20 20 0 0 1 0-40h37z"/>
+<path fill="#B9EC8A" d="M188 6Q199 41 234 52Q199 63 188 98Q177 63 142 52Q177 41 188 6Z"/>
+</g>
+</svg>

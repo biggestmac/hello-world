@@ -1,0 +1,55 @@
+name: sidequest
+description: Everyday adventures, shared kindness, Islamic quests and Qur’an reading.
+publish_to: 'none'
+version: 1.12.0+15
+
+environment:
+  sdk: '>=3.9.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^2.6.1
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  intl: ^0.20.2
+  characters: ^1.4.0
+  uuid: ^4.3.3
+  share_plus: ^12.0.1
+  cupertino_icons: ^1.0.8
+  flutter_local_notifications: ^19.5.0
+  flutter_timezone: ^5.0.1
+  timezone: ^0.10.1
+  liquid_glass_easy: 5.0.0
+  http: ^1.6.0
+  web: ^1.1.1
+  url_launcher: ^6.3.2
+  image_picker: ^1.2.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/ui/
+    - assets/thumbs/
+    - assets/quran/
+    - assets/Amiri-OFL.txt
+    - assets/DMSans-OFL.txt
+    - assets/Manrope-OFL.txt
+    - assets/Skiper-UI.txt
+  fonts:
+    - family: AmiriQuran
+      fonts:
+        - asset: assets/AmiriQuran.ttf
+    - family: Manrope
+      fonts:
+        - asset: assets/Manrope.ttf
+    - family: DMSans
+      fonts:
+        - asset: assets/DMSans.ttf

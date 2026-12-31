@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050507">
+<title>SideQuest IRL — The Official Launch</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#050507}body{margin:0;color:#fafaff;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse 65% 50% at 50% 43%,#112041 0%,transparent 96%)}
+main{width:min(92vw,134vh,1360px);padding:28px 0 max(env(safe-area-inset-bottom),28px)}
+header,footer,header div,nav{display:flex;align-items:center;justify-content:space-between;gap:14px}header{margin-bottom:22px}header div{gap:11px}img{width:37px;border-radius:10px}h1,h2,p{margin:0;letter-spacing:-.04em;font-size:23px;font-weight:600}h2{font-size:clamp(21px,3vw,32px)}span,p{font-size:14px;letter-spacing:0;color:#adb0bd;font-weight:400}p{margin-top:4px}video{width:100%;aspect-ratio:16/9;background:#000;display:block;border-radius:18px;box-shadow:0 0 0 1px #ffffff20,0 16px 70px #0008;cursor:pointer}footer{margin-top:25px;flex-wrap:wrap}a{font-size:14px;display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:550;color:#101115;padding:0 20px;min-height:46px;background:#fafafa;border-radius:28px;transition:opacity .18s}a:hover{opacity:.85}nav a:last-child{background:#ffffff13;color:white}nav{gap:10px}a:focus-visible,video:focus-visible{outline:3px solid #76b9ff;outline-offset:4px}video::cue{font-size:90%;background:#000c;color:white}
+@media(max-width:670px){main{width:100%;padding-top:16px}header,footer{margin-inline:5vw}video{border-radius:0}header span{font-size:12px}h1{font-size:19px}img{width:32px}p{font-size:13px}a{font-size:13px}}
+</style></head>
+<body><main>
+<header><div><img alt="" src="assets/art/mark.png"><h1>SideQuest IRL</h1></div><span>Private screening</span></header>
+<video aria-label="SideQuest IRL, the official launch" controls playsinline preload="auto" poster="poster.jpg" data-src="renders/watch.mp4"><track kind="captions" label="English" srclang="en" src="captions/keynote.vtt"></video>
+<footer><div><h2>The Official Launch</h2><p>2 minutes &nbsp;·&nbsp; English audio &amp; captions</p></div>
+<nav><a download="SideQuest-IRL.mp4" href="renders/SideQuest-IRL.mp4"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"/></svg>Save film</a><a href="captions/keynote.srt" download>Subtitles</a></nav></footer>
+</main><script>
+const player=document.querySelector('video')
+const url=player.dataset.src
+if (url.startsWith('data:')||location.protocol==='file:') player.src=url
+else fetch(url,{credentials:'same-origin'}).then(response=>{
+ if(!response.ok)throw new Error()
+ return response.blob()
+}).then(movie=>{player.src=URL.createObjectURL(movie)}).catch(()=>{player.src=url})
+</script></body></html>

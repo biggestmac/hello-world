@@ -1,0 +1,16 @@
+{
+  "status": "Private noncommercial review cut",
+  "model": "s3-pro-free",
+  "format": "wav",
+  "latency": "normal",
+  "reference": "Jonah",
+  "voice_source": "https://docs.fish.audio/features/duplex-api#choose-a-voice",
+  "auditions": [
+    "Owen",
+    "Clara",
+    "Jonah"
+  ],
+  "test_line": "Life moves fast. SideQuest IRL. Make every day a story worth keeping.",
+  "direction": "Keep the opening intimate. Lift the invitation. Give the spiritual section room. Hold back on the last line.",
+  "post": "Local tempo alignment, high pass, level matching, soft knee peak control. See src/speech.py and edits.json."
+}

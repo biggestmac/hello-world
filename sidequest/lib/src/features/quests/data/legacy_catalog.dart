@@ -1,0 +1,148 @@
+// Original SQ1 codes refer to these positions. Keep them immutable so past
+// invitations, completed activities and active quests retain their meaning.
+const legacyCatalog = [
+  (
+    'Photo safari',
+    'Pick a color. Find and photograph three things in that color.',
+    'camera',
+    1,
+  ),
+  (
+    'Song swap',
+    'Trade a favorite song with a friend. Tell them which part you loved.',
+    'headphone',
+    1,
+  ),
+  (
+    'Take the scenic route',
+    'Walk a different way home. Stop somewhere you usually pass by.',
+    'deciduous_tree',
+    2,
+  ),
+  (
+    'A note for a friend',
+    'Write about a time they made your day. Give them the note in person.',
+    'love_letter',
+    2,
+  ),
+  (
+    'Trick shot',
+    'Take a ball to the park. Invent a trick shot and see if you can land it.',
+    'basketball',
+    3,
+  ),
+  (
+    'Picnic club',
+    'Pack a snack with a friend. Find a good spot to share it outside.',
+    'sandwich',
+    3,
+  ),
+  (
+    'Cloud watching',
+    'Look up for a few minutes. Find a cloud shaped like an animal.',
+    'sun',
+    1,
+  ),
+  (
+    'Say hello',
+    'Introduce yourself to someone new at a club. Ask what brought them there.',
+    'speech_balloon',
+    1,
+  ),
+  (
+    'Draw your street',
+    'Sketch a view from your window using only one continuous line.',
+    'artist_palette',
+    2,
+  ),
+  (
+    'Two truths',
+    'Tell a friend two true stories and one made-up story. Let them guess.',
+    'glowing_star',
+    2,
+  ),
+  (
+    'Backyard explorer',
+    'Take a walk and sketch three kinds of leaves you find along the way.',
+    'herb',
+    3,
+  ),
+  (
+    'Short film festival',
+    'Make a one-minute silent movie with a friend. Give it a title.',
+    'clapper_board',
+    3,
+  ),
+  (
+    'Tiny wildlife',
+    'Find the smallest living thing you can see outside. Watch what it does.',
+    'butterfly',
+    1,
+  ),
+  (
+    'Ask for a tip',
+    'Ask someone at school for a good book, song or game to try.',
+    'books',
+    1,
+  ),
+  (
+    'Pocket of quiet',
+    'Leave your phone in your bag and listen for five different sounds.',
+    'lotus',
+    2,
+  ),
+  (
+    'Extra seat',
+    'Invite someone new to join your group for a snack or a game.',
+    'bubble_tea',
+    2,
+  ),
+  (
+    'New neighborhood',
+    'Explore a nearby public place and draw a map of your favorite stops.',
+    'world_map',
+    3,
+  ),
+  (
+    'Backyard tournament',
+    'Invent a game with a friend. Play a round, then change one rule.',
+    'flying_disc',
+    3,
+  ),
+  (
+    'Postcard to yourself',
+    'Write a few lines about today for yourself to read in a year.',
+    'pencil',
+    1,
+  ),
+  (
+    'Make a plan',
+    'Ask a friend what they would do with a free afternoon. Pick a day for it.',
+    'kite',
+    1,
+  ),
+  (
+    'Sunset seat',
+    'Find a spot to watch the sky change color at the end of the day.',
+    'sunset',
+    2,
+  ),
+  (
+    'Story relay',
+    'Start a story with a friend. Take turns adding a sentence until it ends.',
+    'open_book',
+    2,
+  ),
+  (
+    'Kitchen experiment',
+    'Make a snack with something you have never used in a recipe before.',
+    'cooking',
+    3,
+  ),
+  (
+    'Pick-up game',
+    'Bring a ball to the park. Invite someone on the sidelines to play.',
+    'soccer_ball',
+    3,
+  ),
+];

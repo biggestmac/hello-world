@@ -1,0 +1,287 @@
+Language|Bahasa
+Everyday|Harian
+Islamic|Islami
+Impact|Dampak
+Active|Aktif
+Progress|Progres
+Active quests|Misi aktif
+Your progress|Progresmu
+Make a difference|Bawa perubahan
+Assalamu alaykum|Assalamualaikum
+Today’s adventures|Petualangan hari ini
+Commands ($shortcutLabel)|Perintah ($shortcutLabel)
+Settings|Pengaturan
+New quest|Misi baru
+Read Qur’an|Baca Al-Qur’an
+Dhikr counter|Penghitung zikir
+Find a cause|Cari aksi
+Surprise me|Pilihkan
+${data.streak}-day streak|${data.streak} hari beruntun
+${data.totalXp} app XP|${data.totalXp} XP
+Back|Kembali
+Clear search|Hapus pencarian
+Photo journal|Jurnal foto
+Browse quests|Lihat misi
+Join with code|Pakai kode
+Solo quests|Misi sendiri
+Together quests|Misi bersama
+Find a command|Cari perintah
+Close|Tutup
+No matching commands|Perintah tidak ditemukan
+↑ ↓  Navigate|↑ ↓  Pilih
+Enter  Open|Enter  Buka
+← →  Swipe cards on board|← →  Geser kartu
+All matching quests are active.|Semua misi yang cocok sudah aktif.
+You already started this quest.|Kamu sudah memulai misi ini.
+Plan saved. Return when you’ve taken action.|Rencana tersimpan. Kembali setelah kamu beraksi.
+Add a photo within 24 hours to finish.|Tambahkan foto dalam 24 jam untuk menyelesaikan misi.
+Check your active quests.|Lihat misi aktifmu.
+View|Lihat
+Choose your quest photo again.|Pilih ulang foto misimu.
+This quest has ended.|Misi ini sudah berakhir.
+Undo|Urungkan
+The board changed. Your latest changes are safe.|Papan misi berubah. Perubahan terakhirmu tersimpan.
+Left “${q.title}”|Kamu keluar dari “${q.title}”
+Board shuffled|Misi diacak
+Changes not saved. Retry|Gagal menyimpan. Coba lagi
+No active quests|Belum ada misi aktif
+Pick one from the board or join a friend.|Pilih satu misi atau bergabung dengan teman.
+No more ${categories[filter - 1].toLowerCase()} picks|Misi ${categories[filter - 1].toLowerCase()} habis
+No quests left on the board|Semua misi sudah diambil
+See what else is on the board.|Lihat misi lain yang tersedia.
+New quests arrive at midnight.|Misi baru hadir tengah malam.
+Show all|Lihat semua
+Create a quest|Buat misi
+Browse 1 quest|Lihat 1 misi
+Browse $remaining quests|Lihat $remaining misi
+Browse ${deck.remaining} quests|Lihat ${deck.remaining} misi
+Shuffled|Diacak
+Shuffle|Acak
+All|Semua
+Solo|Sendiri
+Together|Bersama
+Show ${q.title}|Lihat ${q.title}
+Quest cards|Kartu misi
+${slot(page) + 1} of $count|${slot(page) + 1} dari $count
+${slot(page + 1) + 1} of $count|${slot(page + 1) + 1} dari $count
+${slot(page - 1) + 1} of $count|${slot(page - 1) + 1} dari $count
+Browse|Jelajahi
+Next quest|Misi berikutnya
+Previous quest|Misi sebelumnya
+No deadline|Tanpa tenggat
+${left.inHours}h ${left.inMinutes % 60}m left|Sisa ${left.inHours} j ${left.inMinutes % 60} mnt
+${left.inMinutes} min left|Sisa ${left.inMinutes} menit
+Under a minute left|Kurang dari semenit
+Quest details|Detail misi
+24 hours to finish|Batas waktu 24 jam
+Finish with a private photo and reflection.|Tambahkan foto pribadi dan refleksi untuk menyelesaikan misi.
+A private photo is required to finish.|Tambahkan foto pribadi untuk menyelesaikan misi.
+Invite a friend|Ajak teman
+Leave quest|Keluar dari misi
+Add photo|Tambah foto
+Plan quest|Buat rencana
+Start quest|Mulai misi
+Open quest details|Buka detail misi
+View quest|Lihat misi
+Impact quests|Misi berdampak
+Islamic quests|Misi Islami
+Everyday quests|Misi harian
+Search quests|Cari misi
+All quests are active.|Semua misi sudah aktif.
+No quests found. Try another word or filter.|Misi tidak ditemukan. Coba kata atau filter lain.
+Join a quest|Gabung misi
+Create|Buat
+Invite code or link|Kode atau tautan undangan
+Quest name|Nama misi
+Details (optional)|Detail (opsional)
+Type of service|Jenis kegiatan
+Game points|Poin permainan
+Plan your action first. Finish with a private photo and reflection.|Rencanakan aksimu dulu. Tambahkan foto pribadi dan refleksi setelahnya.
+Finish within 24 hours by adding a private photo.|Selesaikan dalam 24 jam dengan menambahkan foto pribadi.
+Join quest|Gabung misi
+Create and start|Buat dan mulai
+Check the code and try again.|Periksa kodenya dan coba lagi.
+Shorten the quest so you can share it.|Persingkat teks misi agar bisa dibagikan.
+Give your quest a name.|Beri nama misimu.
+Open New quest in Sidequest and join with this code.|Buka Misi baru di Sidequest dan gabung dengan kode ini.
+Select and copy the code above.|Pilih dan salin kode di atas.
+Enter this code under New quest. You each add a photo to finish. Your photos stay private.|Masukkan kode ini di Misi baru. Tambahkan foto masing-masing untuk menyelesaikan misi. Foto kalian tetap pribadi.
+Copy code|Salin kode
+Code copied|Kode disalin
+Copy invite link|Salin tautan undangan
+Link copied|Tautan disalin
+Share invitation|Bagikan undangan
+Sharing is unavailable. Copy the code instead.|Fitur berbagi tidak tersedia. Silakan salin kodenya.
+Community need|Kebutuhan masyarakat
+Action plan|Rencana aksi
+Action & results|Aksi dan hasil
+Reflection|Refleksi
+Who needs help? How did you find out?|Siapa yang perlu bantuan? Dari mana kamu tahu?
+What will you do, with whom and when? How will you check if it helped?|Apa yang akan kamu lakukan, bersama siapa, dan kapan? Bagaimana kamu akan menilai manfaatnya?
+What did you do? Describe a decision, any feedback and what changed compared with your plan.|Apa yang kamu lakukan? Ceritakan satu keputusanmu, masukan yang kamu terima, dan perubahan dari rencana awal.
+What did you learn about service? Give an example of a skill you used and what you’d change.|Apa yang kamu pelajari dari membantu orang lain? Beri contoh keterampilan yang kamu gunakan dan apa yang ingin kamu ubah.
+We noticed…|Kami melihat…
+I found out…|Aku mengetahui…
+Next time…|Lain kali…
+My goal is…|Tujuanku…
+Plan your impact|Rencanakan aksimu
+Ask permission first. For school, follow your approved proposal. Keep names and contact details out of your notes.|Minta izin dulu. Untuk proyek sekolah, ikuti proposal yang disetujui. Hindari mencatat nama dan informasi kontak.
+Add both the need and your plan.|Isi kebutuhan masyarakat dan rencana aksimu.
+Copy notes|Salin catatan
+Impact notes|Catatan aksi
+For school, add your notes and evidence to your official Com-Pro Journal. Only text is copied.|Untuk sekolah, masukkan catatan dan bukti ke Jurnal Com-Pro resmi. Hanya teks yang disalin.
+Notes copied|Catatan disalin
+Select text to copy|Pilih teks untuk disalin
+Couldn’t read the photo. Try another one.|Foto tidak terbaca. Coba foto lain.
+Add the results and your reflection to finish.|Tambahkan hasil dan refleksimu untuk menyelesaikan misi.
+Couldn’t save your photo. Check the free space on this device and try again.|Foto gagal disimpan. Periksa ruang penyimpanan di perangkat ini dan coba lagi.
+Show your work. Keep faces, names and private details out of photos and notes.|Tunjukkan hasil kerjamu. Hindari wajah, nama, dan data pribadi dalam foto dan catatan.
+Check your photo before saving it to your journal.|Periksa fotomu sebelum menyimpannya di jurnal.
+Show something from the quest, like a book or a note. Keep faces and private moments out of the frame.|Foto benda yang kamu gunakan, seperti buku atau catatan. Hindari wajah dan momen pribadi.
+Show something you did or made. Leave faces and private details out of the frame.|Foto kegiatan atau hasil karyamu. Hindari wajah dan data pribadi.
+Finish quest|Selesaikan misi
+Opening photo|Membuka foto
+Photo for ${q.title}|Foto untuk ${q.title}
+Photo for ${widget.quest.title}|Foto untuk ${widget.quest.title}
+Remove photo|Hapus foto
+Your plan|Rencanamu
+Saving photo…|Menyimpan foto…
+Complete quest|Selesaikan misi
+Retake|Foto ulang
+Change photo|Ganti foto
+Take photo|Ambil foto
+Choose photo|Pilih foto
+Private on this device|Pribadi di perangkat ini
+Choose a photo under 20 MB.|Pilih foto di bawah 20 MB.
+Couldn’t open this image. Try a JPEG, PNG or WebP photo.|Gambar gagal dibuka. Coba foto JPEG, PNG, atau WebP.
+Camera access is off. Choose a photo or allow camera access in Settings.|Akses kamera nonaktif. Pilih foto atau izinkan akses kamera di Pengaturan.
+Photo access is off. Allow access in Settings or take a new photo.|Akses foto nonaktif. Izinkan akses di Pengaturan atau ambil foto baru.
+Couldn’t open the picker. Try a different photo source.|Pemilih foto gagal dibuka. Coba sumber foto lain.
+Highest rank reached|Peringkat tertinggi tercapai
+${next.$2 - data.totalXp} XP to ${next.$1}|${next.$2 - data.totalXp} XP lagi ke ${next.$1}
+XP tracks activity in Sidequest. Only Allah knows the reward for a deed.|XP mencatat aktivitas di Sidequest. Hanya Allah yang tahu pahala suatu amal.
+Finish a quest on any board to earn XP. Your first one each day adds to your streak.|Selesaikan misi apa pun untuk mendapat XP. Misi pertama setiap hari menambah jumlah hari beruntunmu.
+This week|Minggu ini
+Completed quests|Misi selesai
+Finish a quest to see it here.|Misi yang selesai akan muncul di sini.
+quest completed|misi selesai
+no completions|belum ada misi selesai
+1 photo|1 foto
+$n photos|$n foto
+Your quest photos will appear here.|Foto misimu akan muncul di sini.
+Retry photo|Muat ulang foto
+${_count(count)}  ·  Private|${_count(count)}  ·  Pribadi
+Large photos|Foto besar
+Photo grid|Kisi foto
+Your first photo|Foto pertamamu
+Finish a quest with a photo to start your journal.|Selesaikan satu misi dengan foto untuk memulai jurnalmu.
+Open ${quest.title}, ${DateFormat.yMMMd().format(date)}|Buka ${quest.title}, ${DateFormat.yMMMd().format(date)}
+Impact notes  ·  |Catatan aksi  ·  
+Close photo|Tutup foto
+Fit photo|Sesuaikan foto
+Zoom photo|Perbesar foto
+Previous photo|Foto sebelumnya
+Pinch to zoom|Cubit untuk memperbesar
+${current + 1} of ${entries.length}|${current + 1} dari ${entries.length}
+Next photo|Foto berikutnya
+Could not save that change. Try again.|Perubahan gagal disimpan. Coba lagi.
+Appearance|Tampilan
+System|Sistem
+Light|Terang
+Dark|Gelap
+Glass intensity|Intensitas kaca
+Off|Nonaktif
+Glass intensity ${v.round()} percent|Intensitas kaca ${v.round()} persen
+Reduce transparency|Kurangi transparansi
+High contrast uses solid backgrounds.|Kontras tinggi menggunakan latar solid.
+Use solid backgrounds for cards and controls.|Gunakan latar solid untuk kartu dan tombol.
+Rest mode|Mode istirahat
+Keep your streak while you take time off. Everyday and Islamic quests still last 24 hours.|Pertahankan hari beruntunmu saat beristirahat. Misi Harian dan Islami tetap berlaku 24 jam.
+Quest reminders|Pengingat misi
+Daily around 9 am and 9 pm, local time.|Setiap hari sekitar pukul 09.00 dan 21.00 waktu setempat.
+Allow notifications in your device settings first.|Izinkan notifikasi di pengaturan perangkat terlebih dahulu.
+Your journal, quest photos, dhikr counts and bookmarks stay on this device. Opening a surah requests its chapter number from Quran JSON. Invitations share only quest details.|Jurnal, foto misi, hitungan zikir, dan penanda tersimpan di perangkat ini. Saat kamu membuka surah, nomor surah dikirim ke Quran JSON. Undangan hanya membagikan detail misi.
+Credits and licenses|Kredit dan lisensi
+Resetting all progress in ${seconds}s|Progres dihapus dalam ${seconds} dtk
+Reset progress|Hapus progres
+Reset clears quests, photos, XP, streaks, reading history, bookmarks and dhikr counts. Closing Settings during the countdown cancels it.|Semua misi, foto, XP, hari beruntun, riwayat baca, penanda, dan hitungan zikir akan dihapus. Tutup Pengaturan selama hitung mundur untuk membatalkan.
+Glory be to Allah|Mahasuci Allah
+All praise is due to Allah|Segala puji bagi Allah
+Allah is the Greatest|Allah Mahabesar
+Count $phrase|Hitung $phrase
+Tap to count|Ketuk untuk menghitung
+Reset|Atur ulang
+Count reset|Hitungan diatur ulang
+Undo reset|Urungkan
+Count not saved. Retry|Gagal menyimpan. Coba lagi
+Each phrase has its own count on this device.|Setiap bacaan punya hitungan sendiri di perangkat ini.
+Source notice unavailable. Visit tanzil.net for license information.|Informasi sumber tidak tersedia. Kunjungi tanzil.net untuk informasi lisensi.
+Qur’an sources|Sumber Al-Qur’an
+Uthmani Arabic text from the Tanzil Project. The English translation is by Marmaduke Pickthall (1930). Both editions come from Quran JSON.|Teks Arab Utsmani dari Tanzil Project. Terjemahan Indonesia oleh Kementerian Agama RI, versi 1.0.1, dari QuranEnc.com. Kedua edisi tersedia melalui Quran JSON.
+Link copied.|Tautan disalin.
+Qur’an|Al-Qur’an
+Show all surahs|Semua surah
+Bookmarks|Penanda
+Reload surahs|Muat ulang daftar surah
+Surah name, number or 2:255|Nama surah, nomor, atau 2:255
+Start reading|Mulai membaca
+Continue reading|Lanjut membaca
+114 surahs|114 surah
+Search results|Hasil pencarian
+Tap the bookmark beside an ayah to save it here.|Ketuk penanda di samping ayat untuk menyimpannya di sini.
+No match. Try a surah name or a reference like 2:255.|Tidak ditemukan. Coba nama surah atau rujukan seperti 2:255.
+Ayah ${item.verse}|Ayat ${item.verse}
+${s.count} ayahs|${s.count} ayat
+Reading settings|Pengaturan bacaan
+English translation|Terjemahan Indonesia
+Marmaduke Pickthall|Kementerian Agama RI
+Text size|Ukuran teks
+Small text|Teks kecil
+Medium text|Teks sedang
+Large text|Teks besar
+Remove bookmark|Hapus penanda
+Bookmark $tag|Tandai $tag
+Reload surah|Muat ulang surah
+Ayah $verse of ${surah.count}|Ayat $verse dari ${surah.count}
+Previous|Sebelumnya
+Next ayahs|Ayat berikutnya
+Next surah|Surah berikutnya
+All surahs|Semua surah
+Bundled edition|Edisi lokal
+Go to ayah|Buka ayat
+Ayah number|Nomor ayat
+1 to ${widget.count}|1 sampai ${widget.count}
+Enter a number from 1 to ${widget.count}.|Masukkan angka dari 1 sampai ${widget.count}.
+Loading ayahs|Memuat ayat
+Loading surahs|Memuat surah
+Kindness|Kebaikan
+Dhikr|Zikir
+Prayer|Salat
+Giving|Berbagi
+Family|Keluarga
+Gratitude|Syukur
+Community|Komunitas
+Du’a|Doa
+Creation|Ciptaan Allah
+Fairness|Keadilan
+Intention|Niat
+Service|Bakti
+Care|Kepedulian
+Photography|Fotografi
+Food|Kuliner
+Outdoors|Alam
+Play|Permainan
+Creative|Kreasi
+Adventure|Petualangan
+Skills|Keterampilan
+Style|Gaya
+Direct service|Aksi langsung
+Indirect service|Aksi tak langsung
+Advocacy|Advokasi
+Research|Riset
+Custom|Buatan sendiri
+Novice|Pemula
+Wanderer|Pengelana
+Explorer|Penjelajah
+Trailblazer|Perintis
+Legend|Legenda
