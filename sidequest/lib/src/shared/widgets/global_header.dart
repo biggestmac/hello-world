@@ -385,11 +385,19 @@ class GlobalHeader extends StatelessWidget {
                       ),
                     )
                   else
-                    ActionPill(
-                      'New quest',
-                      add,
-                      icon: CupertinoIcons.plus,
-                      solid: true,
+                    // Secondary: the focused card owns the only filled
+                    // action on a board.
+                    Glass(
+                      child: TextButton.icon(
+                        onPressed: add,
+                        style: TextButton.styleFrom(
+                          minimumSize: const Size(44, 44),
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          foregroundColor: context.ink,
+                        ),
+                        icon: const Icon(CupertinoIcons.plus, size: 19),
+                        label: Text('New quest', style: type(15, weight: 600)),
+                      ),
                     ),
                 ],
               ),
@@ -441,7 +449,7 @@ class GlobalHeader extends StatelessWidget {
                   child: child,
                 ),
               ),
-              child: Text(
+              child: _WholeWords(
                 [
                   data.impact
                       ? 'Make a difference'
@@ -550,5 +558,43 @@ class GlobalHeader extends StatelessWidget {
         ),
       ),
     ],
+  );
+}
+
+/// A display heading that shrinks before it breaks a word. Large text sizes
+/// wrap between words, never inside one ("adventure / s").
+class _WholeWords extends StatelessWidget {
+  const _WholeWords(this.text, {super.key, required this.style});
+  final String text;
+  final TextStyle style;
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      var fitted = style;
+      if (box.maxWidth.isFinite) {
+        final painter = TextPainter(
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+          maxLines: 1,
+        );
+        try {
+          final face = DefaultTextStyle.of(context).style.merge(style);
+          var widest = 0.0;
+          for (final word in text.split(' ')) {
+            painter.text = TextSpan(text: word, style: face);
+            painter.layout();
+            widest = math.max(widest, painter.width);
+          }
+          if (widest > box.maxWidth) {
+            fitted = style.copyWith(
+              fontSize: (style.fontSize ?? 16) * box.maxWidth / widest * .98,
+            );
+          }
+        } finally {
+          painter.dispose();
+        }
+      }
+      return Text(text, style: fitted);
+    },
   );
 }

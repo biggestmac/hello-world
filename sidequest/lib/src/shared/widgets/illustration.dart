@@ -3,10 +3,20 @@ import 'mode_palette.dart';
 
 /// A tonal map for built-in illustrations only. The original alpha and
 /// luminance detail survive the change from a board to the neutral views.
+///
+/// Small artwork on dark glass uses a lifted map: its shadows start one stop
+/// up the ramp so a 27-point icon keeps its silhouette against the night
+/// surface instead of dissolving into it. Large artwork keeps the full depth.
 class Illustration extends StatelessWidget {
-  const Illustration({super.key, required this.palette, required this.child});
+  const Illustration({
+    super.key,
+    required this.palette,
+    required this.child,
+    this.lift = false,
+  });
   final ModePalette palette;
   final Widget child;
+  final bool lift;
 
   // Convert RGB to three saturating luminance bands. A single tint would
   // flatten the highlights and make the artwork difficult to read at 27px.
@@ -28,6 +38,18 @@ class Illustration extends StatelessWidget {
   static final _inks = {
     for (final palette in ModePalette.values) palette: _ink(palette),
   };
+  static final _lifted = {
+    for (final palette in ModePalette.values)
+      palette: _matrix([
+        switch (palette) {
+          ModePalette.summit => Color.lerp(palette.accent, palette.mid, .35)!,
+          _ => Color.lerp(palette.shade, palette.mid, .4)!,
+        },
+        palette.mid,
+        Color.lerp(palette.bright, palette.light, .55)!,
+        const Color(0xffffffff),
+      ]),
+  };
 
   static ColorFilter _ink(ModePalette p) {
     final anchors = <Color>[
@@ -46,6 +68,10 @@ class Illustration extends StatelessWidget {
       },
       const Color(0xffffffff),
     ];
+    return _matrix(anchors);
+  }
+
+  static ColorFilter _matrix(List<Color> anchors) {
     final channels = anchors.map((c) => [c.r, c.g, c.b]).toList();
     return ColorFilter.matrix([
       for (int i = 0; i < 3; i++) ...[
@@ -63,7 +89,9 @@ class Illustration extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ColorFiltered(
-    colorFilter: _inks[palette]!,
+    colorFilter: lift && Theme.of(context).brightness == Brightness.dark
+        ? _lifted[palette]!
+        : _inks[palette]!,
     child: ColorFiltered(colorFilter: _bands, child: child),
   );
 }
