@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:sidequest/src/shared/widgets/glass_card.dart';
 import '../../data/quest_model.dart';
 import 'quest_card.dart';
+import '../../../../shared/widgets/mode_palette.dart';
 
 class BoardTools extends StatelessWidget {
   const BoardTools(this.filter, this.select, this.shuffle, {super.key});
@@ -142,8 +143,11 @@ class _Snap extends PageScrollPhysics {
   @override
   SpringDescription get spring =>
       const SpringDescription(mass: 1, stiffness: 356, damping: 36);
+  // No motion threshold: a threshold eases in from zero once broken, which
+  // drops the first ~20 points of every drag and leaves the card behind the
+  // finger. Direct manipulation moves 1:1 from the first frame.
   @override
-  double get dragStartDistanceMotionThreshold => 3;
+  double? get dragStartDistanceMotionThreshold => null;
 }
 
 class _Pages extends StatefulWidget {
@@ -192,6 +196,19 @@ class _PagesState extends State<_Pages> with SingleTickerProviderStateMixin {
   );
   int slot(int i) => (i - origin) % count;
 
+  // The card nearest the center right now. The indicator follows it live so it
+  // always names the card the deck will settle on, while [page] changes only
+  // once the motion ends and owns the actions.
+  int get live =>
+      controller.hasClients && controller.position.hasContentDimensions
+      ? (controller.page ?? page.toDouble()).round()
+      : page;
+
+  void settle() {
+    final now = live;
+    if (now != page && mounted) setState(() => page = now);
+  }
+
   @override
   void dispose() {
     entrance.dispose();
@@ -215,6 +232,7 @@ class _PagesState extends State<_Pages> with SingleTickerProviderStateMixin {
 
   void go(int target) {
     if (!controller.hasClients || count == 1 || target < 0) return;
+    HapticFeedback.selectionClick();
     if (context.still) {
       controller.jumpToPage(target);
     } else {
@@ -245,15 +263,16 @@ class _PagesState extends State<_Pages> with SingleTickerProviderStateMixin {
         : topTabs
         ? (usable - (usable < 820 ? 373 : 398)).clamp(404.0, 524.0)
         : (usable - 478).clamp(396.0, 506.0);
+    inset = EdgeInsets.fromLTRB(phone ? 6 : 8, 12, phone ? 6 : 8, 20);
     final height =
         base +
         math.max(0, scale - 1) * 265 +
         (deck.items.first.isActive ? 34 : 0);
     return CallbackShortcuts(
       bindings: {
-        const SingleActivator(LogicalKeyboardKey.arrowLeft): () => go(page - 1),
+        const SingleActivator(LogicalKeyboardKey.arrowLeft): () => go(live - 1),
         const SingleActivator(LogicalKeyboardKey.arrowRight): () =>
-            go(page + 1),
+            go(live + 1),
       },
       child: Focus(
         autofocus: true,
@@ -267,22 +286,32 @@ class _PagesState extends State<_Pages> with SingleTickerProviderStateMixin {
                   dragDevices: PointerDeviceKind.values.toSet(),
                   scrollbars: false,
                 ),
-                child: NotificationListener<ScrollStartNotification>(
+                child: NotificationListener<ScrollNotification>(
                   onNotification: (event) {
-                    if (event.depth == 0 && entrance.isAnimating) {
+                    if (event.depth != 0) return false;
+                    if (event is ScrollStartNotification &&
+                        entrance.isAnimating) {
                       entrance.value = 1;
                     }
+                    if (event is ScrollEndNotification) settle();
                     return false;
                   },
                   child: PageView.builder(
                     controller: controller,
                     pageSnapping: false,
+                    // Count the slop as part of the drag so the card stays
+                    // under the finger from the first frame.
+                    dragStartBehavior: DragStartBehavior.down,
                     physics: count == 1
                         ? const NeverScrollableScrollPhysics()
                         : const _Snap(),
                     itemCount: count == 1 ? 1 : null,
-                    onPageChanged: (i) {
-                      if (i != page) setState(() => page = i);
+                    onPageChanged: (_) {
+                      // Only announce the live position here; the settled
+                      // page changes when the scroll ends.
+                      if (!controller.position.isScrollingNotifier.value) {
+                        settle();
+                      }
                     },
                     itemBuilder: (context, i) {
                       final q = deck.items[slot(i)];
@@ -299,12 +328,7 @@ class _PagesState extends State<_Pages> with SingleTickerProviderStateMixin {
                         ),
                       );
                       final layer = Padding(
-                        padding: EdgeInsets.fromLTRB(
-                          phone ? 6 : 8,
-                          12,
-                          phone ? 6 : 8,
-                          20,
-                        ),
+                        padding: inset,
                         child: Stack(
                           fit: StackFit.expand,
                           children: [
@@ -357,7 +381,7 @@ class _PagesState extends State<_Pages> with SingleTickerProviderStateMixin {
                                 ).transform(entrance.value);
                           final lift = 1 - arrival;
                           final scale =
-                              (1 - depth * (phone ? .092 : .16)) *
+                              (1 - depth * (phone ? .1 : .16)) *
                               (1 - .09 * lift);
                           final width =
                               controller.hasClients &&
@@ -367,9 +391,11 @@ class _PagesState extends State<_Pages> with SingleTickerProviderStateMixin {
                               : 0.0;
                           // Compensate for the inset from scaling so previews remain
                           // visible even on the smallest supported handsets.
+                          // The pull grows with depth, so the card under the
+                          // finger keeps pace with it near the center.
                           return Transform.translate(
                             offset: Offset(
-                              -direction * width * (1 - scale) * .46,
+                              -direction * width * (1 - scale) * .46 * depth,
                               depth * (phone ? 5 : 10) +
                                   lift * (32 + depth * 24),
                             ),
@@ -381,7 +407,12 @@ class _PagesState extends State<_Pages> with SingleTickerProviderStateMixin {
                                         ((phone ? .036 : .056) + lift * .13),
                               child: Transform.scale(
                                 scale: scale,
-                                child: child,
+                                child: depth < .01
+                                    ? child
+                                    : Stack(
+                                        fit: StackFit.expand,
+                                        children: [child!, veil(depth)],
+                                      ),
                               ),
                             ),
                           );
@@ -405,54 +436,72 @@ class _PagesState extends State<_Pages> with SingleTickerProviderStateMixin {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           arrow(false),
-                          Semantics(
-                            label: 'Quest cards',
-                            value: '${slot(page) + 1} of $count',
-                            increasedValue: '${slot(page + 1) + 1} of $count',
-                            decreasedValue: '${slot(page - 1) + 1} of $count',
-                            onIncrease: () => go(page + 1),
-                            onDecrease: () => go(page - 1),
-                            liveRegion: true,
-                            excludeSemantics: true,
-                            child: count > 6 || screen.width / scale < 365
-                                ? Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 6,
-                                    ),
-                                    child: Text(
-                                      '${slot(page) + 1} / $count',
-                                      style: type(14, color: context.ink),
-                                    ),
-                                  )
-                                : Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      for (int i = 0; i < count; i++)
-                                        AnimatedContainer(
-                                          duration: context.duration(230),
-                                          curve: Curves.easeOutCubic,
-                                          margin: const EdgeInsets.symmetric(
-                                            horizontal: 2.5,
-                                          ),
-                                          width: i == slot(page) ? 18 : 6,
-                                          height: 6,
-                                          decoration: BoxDecoration(
-                                            color: i == slot(page)
-                                                ? deck.items[i].isActive
-                                                      ? context.ink
-                                                      : questColors(
-                                                          deck.items[i],
-                                                        ).ink(context)
-                                                : context.muted.withValues(
-                                                    alpha: .33,
-                                                  ),
-                                            borderRadius: BorderRadius.circular(
-                                              10,
-                                            ),
+                          // Rebuild with the scroll so the indicator always
+                          // agrees with the card that is, or will be, centered.
+                          AnimatedBuilder(
+                            animation: controller,
+                            builder: (context, _) {
+                              final now = slot(live);
+                              return Semantics(
+                                label: 'Quest cards',
+                                value: '${now + 1} of $count',
+                                increasedValue:
+                                    '${slot(live + 1) + 1} of $count',
+                                decreasedValue:
+                                    '${slot(live - 1) + 1} of $count',
+                                onIncrease: () => go(live + 1),
+                                onDecrease: () => go(live - 1),
+                                liveRegion: true,
+                                excludeSemantics: true,
+                                child: count > 6 || screen.width / scale < 365
+                                    ? Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 6,
+                                        ),
+                                        child: Text(
+                                          '${now + 1} / $count',
+                                          style: type(
+                                            14,
+                                            color: context.ink,
+                                            weight: 600,
                                           ),
                                         ),
-                                    ],
-                                  ),
+                                      )
+                                    : Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          for (int i = 0; i < count; i++)
+                                            AnimatedContainer(
+                                              duration: context.duration(200),
+                                              curve: Curves.easeOutCubic,
+                                              margin:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 3,
+                                                  ),
+                                              width: i == now ? 20 : 7,
+                                              height: 7,
+                                              decoration: BoxDecoration(
+                                                color: i == now
+                                                    ? deck.items[i].isActive
+                                                          ? context.ink
+                                                          : questColors(
+                                                              deck.items[i],
+                                                            ).ink(context)
+                                                    // Non-text contrast of
+                                                    // at least 3:1 over glass.
+                                                    : context.muted.withValues(
+                                                        alpha: context.dark
+                                                            ? .58
+                                                            : .76,
+                                                      ),
+                                                borderRadius:
+                                                    BorderRadius.circular(10),
+                                              ),
+                                            ),
+                                        ],
+                                      ),
+                              );
+                            },
                           ),
                           arrow(true),
                         ],
@@ -486,9 +535,36 @@ class _PagesState extends State<_Pages> with SingleTickerProviderStateMixin {
     );
   }
 
+  EdgeInsets inset = EdgeInsets.zero;
+
+  // Neighbors recede into the board's own atmosphere, so the focused card is
+  // the one clear subject and clipped text at the edges stays quiet.
+  Widget veil(double depth) {
+    final wide = MediaQuery.sizeOf(context).width >= 600;
+    final palette = widget.deck.items.first.illustrationPalette;
+    final fog = context.dark ? palette.deep : palette.paper(false);
+    return IgnorePointer(
+      child: Padding(
+        padding: inset,
+        child: DecoratedBox(
+          decoration: ShapeDecoration(
+            // Phones show only an edge, so it can fade further. Wide
+            // windows keep previews readable for comparison.
+            color: fog.withValues(
+              alpha: (wide ? .28 : (context.dark ? .55 : .6)) * depth,
+            ),
+            shape: RoundedSuperellipseBorder(
+              borderRadius: BorderRadius.circular(34),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget arrow(bool next) => IconButton(
     tooltip: next ? 'Next quest' : 'Previous quest',
-    onPressed: () => go(page + (next ? 1 : -1)),
+    onPressed: () => go(live + (next ? 1 : -1)),
     icon: Icon(
       next ? CupertinoIcons.chevron_right : CupertinoIcons.chevron_left,
       size: 19,

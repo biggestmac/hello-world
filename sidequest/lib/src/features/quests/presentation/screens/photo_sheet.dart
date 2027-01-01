@@ -112,7 +112,7 @@ class _PhotoSheetState extends ConsumerState<PhotoSheet> {
     final text = q.impact
         ? "Show your work. Keep faces, names and private details out of photos and notes."
         : ready
-        ? 'Check your photo before saving it to your journal.'
+        ? 'This photo becomes a new page in your journal, dated today.'
         : q.islamic
         ? 'Show something from the quest, like a book or a note. Keep faces and private moments out of the frame.'
         : 'Show something you did or made. Leave faces and private details out of the frame.';
@@ -259,7 +259,7 @@ class _PhotoSheetState extends ConsumerState<PhotoSheet> {
             ActionPill('Close', () => Navigator.pop(context, false))
           else if (ready) ...[
             ActionPill(
-              saving ? 'Saving photo…' : 'Complete quest',
+              saving ? 'Adding to journal…' : 'Complete quest',
               busy ? null : submit,
               solid: true,
               icon: CupertinoIcons.check_mark,

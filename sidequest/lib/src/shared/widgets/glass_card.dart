@@ -420,8 +420,12 @@ Widget _sprite(String asset, double side, Rect region) {
   );
 }
 
-Widget art(String name, double size, ModePalette palette) =>
-    Illustration(palette: palette, child: _artSprite(name, size));
+// Icon-sized artwork sits on glass, so it lifts its shadows in dark mode.
+Widget art(String name, double size, ModePalette palette) => Illustration(
+  palette: palette,
+  lift: size <= 60,
+  child: _artSprite(name, size),
+);
 
 Widget _artSprite(String name, double size) {
   const sheets = {

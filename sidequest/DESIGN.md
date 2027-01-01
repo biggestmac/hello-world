@@ -38,3 +38,11 @@ The sky lights up once when a mode opens. The sun rises above the peak, the star
 Cards rise in a 570 ms sequence. Neighbors trail the center card by 16% of the duration. A drag or arrow action ends the entrance immediately. Artwork follows the drag with up to 18 points of horizontal motion. The Qur’an illustration stays upright. No entrance runs on a background board.
 
 Selecting a tab animates its symbol. The flag responds to a change in active count. The week fills from Monday to Sunday and the rank meter eases to the saved XP total. Journal photos expand into the viewer with a shared identity based on the quest ID. The photo transition is disabled during zoom and under Reduce Motion.
+
+## Deck and journal in 1.13
+
+The deck is direct manipulation. The focused card moves 1:1 with the finger from the first frame, with no drag threshold. The page indicator follows the card nearest the center while the finger is down, so it always names the card that will land. The actions and the focused card change only once the motion settles. Neighbors recede into the board's own atmosphere: a strong veil on phones, where only an edge peeks, and a light one on wide windows, where the previews stay readable. Inactive page dots keep at least 3:1 contrast. The board header's New quest is a glass control, so the focused card holds the only filled action.
+
+Icon-sized artwork on dark glass, up to 60 points, lifts its shadows one stop up the palette so its silhouette stays readable. Display headings shrink before they break inside a word at large text sizes.
+
+Each journal page shows the photo at its own proportions, between 3:4 and 16:9, uncropped and unfiltered on neutral paper. A tall portrait stops at 58% of the window height, or 44% at large text sizes, so its date and title stay on screen. The date heads the page, the title follows in up to three lines, and a dot in the board color names the mode and topic. The page added by a completion says New page. The empty journal explains how to add the first page and links back to the quests. Before and after comparisons are in `design/ui-review`.

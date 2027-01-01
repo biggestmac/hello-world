@@ -11,6 +11,7 @@ import '../../../../shared/widgets/artwork.dart'
 import '../../../../shared/widgets/celebration.dart';
 import '../../../../shared/widgets/glass_card.dart';
 import '../../../../shared/widgets/library_page.dart';
+import '../../../../shared/widgets/nav_scaffold.dart' show sectionProvider;
 import '../../../quests/data/catalog.dart';
 import '../../../quests/presentation/screens/impact.dart';
 import '../../../quests/data/quest_model.dart';
@@ -133,55 +134,119 @@ class JournalImage extends StatefulWidget {
     super.key,
     this.radius = 10,
     this.fit = BoxFit.cover,
+    this.natural = false,
   });
   final QuestModel quest;
   final double radius;
   final BoxFit fit;
+
+  /// Size the print to the photo's own proportions, within 3:4 and 16:9, so
+  /// portraits and landscapes keep their framing instead of a square crop.
+  final bool natural;
+
+  // Remembered per quest so a page keeps its shape when the list rebuilds.
+  static final aspects = <String, double>{};
   @override
   State<JournalImage> createState() => _JournalImageState();
 }
 
 class _JournalImageState extends State<JournalImage> {
   late Future<Uint8List?> bytes = _box.get(widget.quest.id);
+  ImageStream? stream;
+  ImageStreamListener? listener;
+
+  void measure(ImageProvider image) {
+    if (!widget.natural ||
+        stream != null ||
+        JournalImage.aspects.containsKey(widget.quest.id)) {
+      return;
+    }
+    final id = widget.quest.id;
+    stream = image.resolve(createLocalImageConfiguration(context));
+    listener = ImageStreamListener((info, _) {
+      final ratio = info.image.width / math.max(1, info.image.height);
+      JournalImage.aspects[id] = ratio.clamp(.75, 1.78);
+      if (mounted && id == widget.quest.id) setState(() {});
+    }, onError: (_, _) {});
+    stream!.addListener(listener!);
+  }
+
+  @override
+  void dispose() {
+    if (listener != null) stream?.removeListener(listener!);
+    super.dispose();
+  }
+
   @override
   void didUpdateWidget(JournalImage old) {
     super.didUpdateWidget(old);
     if (old.quest.id != widget.quest.id) {
       bytes = _box.get(widget.quest.id);
+      if (listener != null) stream?.removeListener(listener!);
+      stream = listener = null;
     }
   }
 
   @override
-  Widget build(BuildContext context) => ClipRSuperellipse(
-    borderRadius: BorderRadius.circular(widget.radius),
-    child: FutureBuilder<Uint8List?>(
-      key: ValueKey(widget.quest.id),
-      future: bytes,
-      builder: (context, snapshot) {
-        if (snapshot.hasData) {
-          return Image(
-            image: photoImage(snapshot.requireData!),
-            fit: widget.fit,
-            semanticLabel: 'Photo for ${widget.quest.title}',
-            errorBuilder: (_, _, _) => const Center(
-              child: Icon(CupertinoIcons.exclamationmark_triangle),
-            ),
-          );
+  Widget build(BuildContext context) {
+    final picture = ClipRSuperellipse(
+      borderRadius: BorderRadius.circular(widget.radius),
+      child: FutureBuilder<Uint8List?>(
+        key: ValueKey(widget.quest.id),
+        future: bytes,
+        builder: (context, snapshot) {
+          if (snapshot.hasData) {
+            final image = photoImage(snapshot.requireData!);
+            measure(image);
+            return Image(
+              image: image,
+              // The photo keeps its original colors: no tint, filter or blend.
+              fit: widget.fit,
+              semanticLabel: 'Photo for ${widget.quest.title}',
+              errorBuilder: (_, _, _) => const Center(
+                child: Icon(CupertinoIcons.exclamationmark_triangle),
+              ),
+            );
+          }
+          if (snapshot.connectionState == ConnectionState.done) {
+            return Center(
+              child: IconButton(
+                tooltip: 'Retry photo',
+                icon: const Icon(CupertinoIcons.refresh),
+                onPressed: () =>
+                    setState(() => bytes = _box.get(widget.quest.id)),
+              ),
+            );
+          }
+          return ColoredBox(color: context.wash);
+        },
+      ),
+    );
+    if (!widget.natural) return picture;
+    final aspect = JournalImage.aspects[widget.quest.id] ?? 1.08;
+    // Keep the title and date of a tall portrait on screen: past a share of
+    // the window height the whole photo sits on the paper, uncropped.
+    final tallest =
+        MediaQuery.sizeOf(context).height * (context.scale > 1.3 ? .44 : .58);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final height = box.maxWidth / aspect;
+        if (height <= tallest) {
+          return AspectRatio(aspectRatio: aspect, child: picture);
         }
-        if (snapshot.connectionState == ConnectionState.done) {
-          return Center(
-            child: IconButton(
-              tooltip: 'Retry photo',
-              icon: const Icon(CupertinoIcons.refresh),
-              onPressed: () =>
-                  setState(() => bytes = _box.get(widget.quest.id)),
+        return SizedBox(
+          height: tallest,
+          child: Center(
+            child: SizedBox(
+              width: tallest * aspect,
+              height: tallest,
+              child: picture,
             ),
-          );
-        }
-        return ColoredBox(color: context.wash);
+          ),
+        );
       },
-    ),
-  );
+    );
+  }
 }
 
 class PhotoJournal extends ConsumerStatefulWidget {
@@ -295,25 +360,28 @@ class _PhotoJournalState extends ConsumerState<PhotoJournal> {
                             ),
                           ),
                           gap(10),
-                          Glass(
-                            child: IconButton(
-                              tooltip: grid ? 'Large photos' : 'Photo grid',
-                              onPressed: () {
-                                if (scroll.hasClients) scroll.jumpTo(0);
-                                setState(() => grid = !grid);
-                              },
-                              icon: AnimatedSwitcher(
-                                duration: context.duration(200),
-                                child: Icon(
-                                  grid
-                                      ? CupertinoIcons.rectangle_stack
-                                      : CupertinoIcons.square_grid_2x2,
-                                  key: ValueKey(grid),
-                                  size: 20,
+                          if (count == 0)
+                            const SizedBox.square(dimension: 48)
+                          else
+                            Glass(
+                              child: IconButton(
+                                tooltip: grid ? 'Large photos' : 'Photo grid',
+                                onPressed: () {
+                                  if (scroll.hasClients) scroll.jumpTo(0);
+                                  setState(() => grid = !grid);
+                                },
+                                icon: AnimatedSwitcher(
+                                  duration: context.duration(200),
+                                  child: Icon(
+                                    grid
+                                        ? CupertinoIcons.rectangle_stack
+                                        : CupertinoIcons.square_grid_2x2,
+                                    key: ValueKey(grid),
+                                    size: 20,
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
                         ],
                       ),
                     ),
@@ -327,19 +395,51 @@ class _PhotoJournalState extends ConsumerState<PhotoJournal> {
                                   children: [
                                     art('instant', 148, ModePalette.graphite),
                                     gap(24),
-                                    Text(
-                                      'Your first photo',
-                                      style: type(
-                                        26,
-                                        color: context.ink,
-                                        weight: 600,
-                                      ).copyWith(fontFamily: 'Manrope'),
+                                    Semantics(
+                                      header: true,
+                                      child: Text(
+                                        'Your journal is ready',
+                                        textAlign: TextAlign.center,
+                                        style: type(
+                                          26,
+                                          color: context.ink,
+                                          weight: 600,
+                                        ).copyWith(fontFamily: 'Manrope'),
+                                      ),
                                     ),
                                     gap(8),
-                                    Text(
-                                      'Finish a quest with a photo to start your journal.',
-                                      style: type(16, color: context.muted),
-                                      textAlign: TextAlign.center,
+                                    ConstrainedBox(
+                                      constraints: const BoxConstraints(
+                                        maxWidth: 340,
+                                      ),
+                                      child: Text(
+                                        'Start a quest, then finish it from Active with a photo. Each photo becomes a page here.',
+                                        style: type(
+                                          16,
+                                          color: context.muted,
+                                          height: 1.42,
+                                        ),
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ),
+                                    gap(24),
+                                    ActionPill(
+                                      'Find a quest',
+                                      () {
+                                        ref
+                                                .read(sectionProvider.notifier)
+                                                .state =
+                                            0;
+                                        Navigator.pop(context);
+                                      },
+                                      icon: CupertinoIcons.compass,
+                                      solid: true,
+                                      accent: context.dark
+                                          ? ModePalette.graphite.light
+                                          : ModePalette.graphite.accent,
+                                      onAccent: context.dark
+                                          ? ModePalette.graphite.deep
+                                          : null,
                                     ),
                                   ],
                                 ),
@@ -392,12 +492,6 @@ class _PhotoJournalState extends ConsumerState<PhotoJournal> {
                                                         .withValues(alpha: .26),
                                                   ),
                                                 ),
-                                                gap(10),
-                                                Icon(
-                                                  CupertinoIcons.sparkles,
-                                                  size: 18,
-                                                  color: context.blue,
-                                                ),
                                               ],
                                             ),
                                           ),
@@ -429,6 +523,10 @@ class _PhotoJournalState extends ConsumerState<PhotoJournal> {
                                                           date: date(row[col]),
                                                           grid: grid,
                                                           index: row[col],
+                                                          fresh:
+                                                              widget
+                                                                  .celebrate &&
+                                                              row[col] == 0,
                                                           open: () => openPage(
                                                             context,
                                                             PhotoViewer(
@@ -477,31 +575,48 @@ class _Print extends StatelessWidget {
     required this.grid,
     required this.index,
     required this.open,
+    this.fresh = false,
   });
   final QuestModel quest;
   final DateTime date;
   final bool grid;
   final int index;
   final VoidCallback open;
+
+  /// The page that was just added after finishing a quest.
+  final bool fresh;
+
   @override
   Widget build(BuildContext context) {
     final ink = context.ink;
-    final surface = context.dark ? context.colors.surface : Colors.white;
+    final dark = context.dark;
+    // A neutral paper keeps the photo's own colors true: no board tint.
+    final surface = dark ? const Color(0xff1c1d21) : const Color(0xfffffdf9);
+    final palette = quest.board.palette;
+    final mark = dark ? palette.bright : palette.accent;
     final angle = grid || context.still
         ? 0.0
         : index.isEven
-        ? -.021
-        : .024;
+        ? -.014
+        : .016;
     final radius = BorderRadius.circular(grid ? 14 : 20);
+    final board = switch (quest.board) {
+      Board.everyday => 'Everyday',
+      Board.islamic => 'Islamic',
+      Board.impact => 'Impact',
+    };
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: context.still ? 1 : 0, end: 1),
-      duration: context.duration(420),
+      duration: context.duration(fresh ? 620 : 420),
       curve: Curves.easeOutCubic,
       builder: (_, t, child) => Transform.translate(
-        offset: Offset(0, 14 * (1 - t)),
+        offset: Offset(0, (fresh ? 28 : 14) * (1 - t)),
         child: Transform.rotate(
-          angle: angle * t,
-          child: Transform.scale(scale: .975 + .025 * t, child: child),
+          angle: angle * t + (fresh ? .05 * (1 - t) : 0),
+          child: Transform.scale(
+            scale: (fresh ? .94 : .975) + (fresh ? .06 : .025) * t,
+            child: child,
+          ),
         ),
       ),
       child: Semantics(
@@ -515,79 +630,108 @@ class _Print extends StatelessWidget {
             Material(
               color: surface,
               shadowColor: const Color(0x632f433e),
-              elevation: grid ? 2 : 7,
+              elevation: grid ? 2 : 6,
               shape: RoundedSuperellipseBorder(
                 borderRadius: radius,
                 side: BorderSide(
-                  color: Colors.white.withValues(
-                    alpha: context.dark ? .14 : .9,
-                  ),
+                  color: dark
+                      ? Colors.white.withValues(alpha: .1)
+                      : const Color(0x14000000),
                 ),
               ),
               clipBehavior: Clip.antiAlias,
               child: InkWell(
                 onTap: open,
                 child: Padding(
-                  padding: EdgeInsets.all(grid ? 6 : 11),
+                  padding: EdgeInsets.all(grid ? 6 : 12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      AspectRatio(
-                        aspectRatio: grid ? 1 : 1.08,
-                        child: HeroMode(
-                          enabled: !context.still,
-                          child: Hero(
-                            tag: ('journal-photo', quest.id),
-                            transitionOnUserGestures: true,
-                            child: JournalImage(quest, radius: grid ? 9 : 12),
-                          ),
+                      HeroMode(
+                        enabled: !context.still,
+                        child: Hero(
+                          tag: ('journal-photo', quest.id),
+                          transitionOnUserGestures: true,
+                          child: grid
+                              ? AspectRatio(
+                                  aspectRatio: 1,
+                                  child: JournalImage(quest, radius: 9),
+                                )
+                              : JournalImage(quest, radius: 10, natural: true),
                         ),
                       ),
                       Padding(
                         padding: EdgeInsets.fromLTRB(
-                          grid ? 4 : 7,
+                          grid ? 4 : 6,
                           grid ? 8 : 16,
                           grid ? 4 : 6,
-                          grid ? 4 : 7,
+                          grid ? 4 : 8,
                         ),
-                        child: Row(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    quest.title,
-                                    maxLines: 2,
+                            // The date heads the page, like a journal entry.
+                            Row(
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    DateFormat(
+                                      grid ? 'MMM d' : 'EEEE, MMMM d',
+                                    ).format(date),
+                                    maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: type(
-                                      grid ? 15 : 25,
-                                      weight: 600,
-                                      color: ink,
-                                      spacing: -.55,
-                                    ).copyWith(fontFamily: 'Manrope'),
-                                  ),
-                                  gap(grid ? 3 : 6),
-                                  Text(
-                                    (quest.impact && !grid
-                                            ? 'Impact notes  ·  '
-                                            : '') +
-                                        DateFormat(
-                                          grid ? 'MMM d' : 'EEEE, MMM d',
-                                        ).format(date),
-                                    style: type(
                                       grid ? 12 : 14,
-                                      color: context.muted,
+                                      weight: 600,
+                                      color: ink.withValues(alpha: .78),
                                     ),
                                   ),
+                                ),
+                                if (fresh && !grid) ...[
+                                  gap(8),
+                                  Text(
+                                    'New page',
+                                    style: type(14, weight: 600, color: mark),
+                                  ),
                                 ],
-                              ),
+                              ],
+                            ),
+                            gap(grid ? 2 : 4),
+                            Text(
+                              quest.title,
+                              maxLines: grid ? 2 : 3,
+                              overflow: TextOverflow.ellipsis,
+                              style: type(
+                                grid ? 15 : 24,
+                                weight: 600,
+                                color: ink,
+                                height: grid ? 1.25 : 1.16,
+                              ).copyWith(fontFamily: 'Manrope'),
                             ),
                             if (!grid) ...[
                               gap(8),
-                              Transform.rotate(
-                                angle: .11,
-                                child: art(quest.art, 49, ModePalette.graphite),
+                              Row(
+                                children: [
+                                  Container(
+                                    width: 8,
+                                    height: 8,
+                                    decoration: BoxDecoration(
+                                      color: palette.mid,
+                                      shape: BoxShape.circle,
+                                    ),
+                                  ),
+                                  gap(8),
+                                  Flexible(
+                                    child: Text(
+                                      quest.impact
+                                          ? '$board  ·  Impact notes'
+                                          : '$board  ·  ${quest.topic}',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: type(14, color: context.muted),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ],
                           ],
@@ -605,12 +749,10 @@ class _Print extends StatelessWidget {
                   child: Transform.rotate(
                     angle: index.isEven ? .065 : -.048,
                     child: Container(
-                      width: 82,
-                      height: 21,
+                      width: 76,
+                      height: 20,
                       decoration: BoxDecoration(
-                        color: quest.board.palette.bright.withValues(
-                          alpha: .84,
-                        ),
+                        color: palette.bright.withValues(alpha: .78),
                         borderRadius: BorderRadius.circular(2),
                         border: Border.all(
                           color: Colors.white.withValues(alpha: .35),
